@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+</head>
+<body>
+    <header>
+        <% if (currentUser) { %>
+            <h1>Homepage</h1>
+            <span>Hello, <strong><%= currentUser.username %></strong></span>
+            <form action="/logout" method="post" style="display: inline; margin-left: 10px;">
+                <button type="submit">Log Out</button>
+            </form>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/sign-up" style="margin-left: 10px;">Sign Up</a>
+        <% } %>
+    </header>
+    <main>
+        <% if(currentUser) { %>
+        <% } else { %>
+            <p>You're not signed in yet</p>
+        <% } %>
+    </main>
+</body>
+</html>
