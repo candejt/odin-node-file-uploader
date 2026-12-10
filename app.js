@@ -5,6 +5,7 @@ const { PrismaSessionStore } = require("@quixo3/prisma-session-store");
 const prisma = require("./db");
 const passport = require("./passport");
 const authRouter = require("./routes/authRouter");
+const folderRouter = require("./routes/folderRouter");
 const path = require("path");
 
 const app = express();
@@ -41,9 +42,21 @@ app.use((req, res, next) => {
   next();
 });
 app.use("/", authRouter);
+app.use("/folder", folderRouter);
 
-app.get("/", (req, res) => {
-  res.render("index");
+app.get("/", async (req, res, next) => {
+  try {
+    let folders = [];
+    if (req.user) {
+      folders = await prisma.folder.findMany({
+        where: { userId: req.user.id },
+        orderBy: { createdAt: "asc" },
+      });
+    }
+    res.render("index", { folders });
+  } catch (err) {
+    next(err);
+  }
 });
 
 const PORT = process.env.PORT || 3000;

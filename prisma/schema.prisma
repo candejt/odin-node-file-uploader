@@ -42,7 +42,7 @@ model File{
   size Int
   mimeType String
   storageUrl String
-  createAt DateTime @default(now())
+  createdAt DateTime @default(now())
 
   userId Int
   user User @relation(fields:[userId], references:[id], onDelete:Cascade)

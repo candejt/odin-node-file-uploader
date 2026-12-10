@@ -13,6 +13,17 @@
             <form action="/logout" method="post" style="display: inline; margin-left: 10px;">
                 <button type="submit">Log Out</button>
             </form>
+            <form action="/folder" method="post">
+                <input type="text" name="name" placeholder="Folders name" required>
+                <button type="submit">Create Folder</button>
+            </form> 
+            <ul>
+                <% folders.forEach((folder)=>{ %>
+                 <li>
+                    <a href="/folder/<%= folder.id %>"><%= folder.name %></a>
+                </li>
+                <% }) %>
+            </ul>
         <% } else { %>
             <a href="/login">Login</a>
             <a href="/sign-up" style="margin-left: 10px;">Sign Up</a>

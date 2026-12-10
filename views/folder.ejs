@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= folder.name %></title>
+    <style>
+        .folder-header{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .inline-form{
+            display: inline;
+        }
+        #edit-form{
+            display: none;
+            margin-top: 10px;
+        }
+        .file-select-hidden{
+            background-color: yellow;
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+        .file-label{
+            display: inline-block;
+            padding: 4px 10px;
+            border: 1px solid #767676;
+            background-color: #efefef;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .file-label:hover{
+            background-color: #e5e5e5;
+        }
+    </style>   
+</head>
+<body>
+    <a href="/">← Back to Homepage</a>
+    
+    <div class="folder-header">
+        <h1><%= folder.name %></h1>
+        <button type="button" id="edit-btn">Edit</button>
+        <form class="inline-form" action="/folder/<%= folder.id %>/delete" method="post">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+
+        <form id="edit-form" action="/folder/<%= folder.id %>/edit" method="post">
+            <input type="text" id="folder-name-input" name="name" value="<%= folder.name %>" placeholder="New name" required>
+            <button type="submit">Save</button>
+        </form>
+
+    <div>
+        <h2>Files</h2>
+        
+        <form action="/folder/<%= folder.id %>/upload" method="post" enctype="multipart/form-data">
+            <label for="file-select" class="file-label">Choose file</label>
+            <input id="file-select" type="file" name="file" required class="file-select-hidden">
+            <span id="file-name">No file chose</span>
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+
+    <% if (folder.files.length === 0) { %>
+        <p>No files in this folder yet</p>
+    <% } else { %>
+        <ul>
+            <% folder.files.forEach((file)=>{ %>
+                <li><%= file.name %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <script>
+        const editBtn = document.getElementById("edit-btn");
+        const editForm= document.getElementById("edit-form");
+        const nameInput = document.getElementById("folder-name-input");
+
+        editBtn.addEventListener("click", ()=>{
+            editForm.style.display= "block";
+            nameInput.focus();
+        })  
+
+        const fileSelect = document.getElementById("file-select");
+        const fileName = document.getElementById("file-name");
+
+        fileSelect.addEventListener("change", ()=>{
+            fileName.textContent = fileSelect.files[0] ? fileSelect.files[0].name : "No file selected ";
+        })
+    </script>
+</body>
+</html>
